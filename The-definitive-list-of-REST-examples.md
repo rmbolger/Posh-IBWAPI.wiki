@@ -120,7 +120,7 @@ $ipObj | select -expand names
 ## Add a HOST
 
 ```powershell
-# create the object variable
+# build the host variable
 $newhost = @{ name='wapi.test.org'; ipv4addrs=@( @{ ipv4addr='1.1.1.21' } ) }
 
 # Note: `configure_for_dns` defaults to $true which means the 'test.org' DNS zone for this
@@ -168,7 +168,7 @@ $myhost | Set-IBObject -template $template
 ## Add a HOST with next_available IP address from a network
 
 ```powershell
-# create the object variable
+# create the host variable
 $newhost = @{ name='wapi.test.org'; ipv4addrs=@( @{ ipv4addr='func:nextavailableip:10.1.1.0/24' } ) }
 
 # 'func:' syntax also supports these forms:
@@ -289,7 +289,7 @@ Get-IBObject -type record:host -filters '*Floor=3rd' |
 ## Add a HOST with aliases
 
 ```powershell
-# create the object variable
+# build the host variable
 $newhost = @{ name='wapialiased.test.org'; ipv4addrs=@( @{ ipv4addr='1.1.1.21' } ) }
 $newhost.aliases = @('remote','pointer')
 
@@ -351,7 +351,7 @@ New-IBObject -type network -IBObject @{network='45.0.45.0/24'}
 ## Add a network and assign to a member
 
 ```powershell
-# build the object variable
+# build the network variable
 $newNet = @{network='45.0.46.0/24'; members=@()}
 $newNet.members += @{'_struct'='dhcpmember'; ipv4addr='192.168.1.3'}
 
@@ -363,13 +363,13 @@ $newNet | New-IBObject -type network
 ## Add a DHCP range
 
 ```powershell
-# build the range object
+# build the range variable
 $newRange = @{ start_addr='45.0.46.20'; end_addr='45.0.46.101' }
 $newRange.server_association_type = 'MEMBER'
 $newRange.member = @{ '_struct'='dhcpmember'; ipv4addr='192.168.1.3' }
 
 # create the range
-$newRange = New-IBObject -type range
+$newRange | New-IBObject -type range
 ```
 
 ## Add a DHCP reserved range
@@ -379,3 +379,36 @@ $newRange = New-IBObject -type range
 New-IBObject -type range -IBObject @{ start_addr='45.0.46.20'; end_addr='45.0.46.101' }
 ```
 
+## Add a zone association to a network
+
+```powershell
+# create a template object
+$zoneAssoc = @{ zone_associations=@() }
+$zoneAssoc.zone_associations += @{ fqdn='test.org'; is_default=$true }
+
+# assuming you have the network object reference string already
+Set-IBObject -ref 'network/ZG5zLm5l...' -template $zoneAssoc
+```
+
+## List the zone_associations on a network
+
+```powershell
+# assuming you have the network object reference string already
+Get-IBObject -ref 'network/ZG5zLm5l...' -fields 'zone_associations' -base
+```
+
+## Add a zone, of type forward
+
+`forwarding_servers` are the grid members that will forward for that zone
+
+```powershell
+# build the zone variable
+$fwdZone = @{ fqdn='foo.com'; forward_to=@(); forwarding_servers=@() }
+$fwdZone.forward_to += @{ address='1.1.1.1'; name='ns.foo.com' }
+$fwdZone.forward_to += @{ address='1.1.1.2'; name='ns2.foo.com' }
+$fwdZone.forwarding_servers += @{ name='infoblox2.localdomain' }
+$fwdZone.forwarding_servers += @{ name='infoblox1.localdomain' }
+
+# create the zone
+$fwdZone | New-IBObject -type zone_forward
+```
