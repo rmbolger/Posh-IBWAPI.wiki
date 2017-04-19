@@ -267,3 +267,16 @@ Get-IBObject -type ipv4address -filters 'network=1.1.1.0/24'
 Get-IBObject -type ipv4address -filters 'ip_address>=1.1.1.1','ip_address<=1.1.1.10'
 ```
 
+## Search for HOSTS by Extensible Attribute
+
+```powershell
+# when filtering on EA, prepend '*' to the front of the EA name
+Get-IBObject -type record:host -filters '*Floor=3rd' -fields 'extattrs'
+```
+
+## Add extensible Attributes to an object
+
+```powershell
+# using a $myhost variable returned by Get-IBObject
+$myhost | Set-IBObject -template @{extattrs=@{Site=@{value='East'}}}
+```
