@@ -205,3 +205,26 @@ $newhost.ipv4addrs[0].ipv4addr._parameters = @{ num=1; exclude=@('10.1.1.50','10
 $newhost | New-IBObject -type record:host
 ```
 
+## Add a HOST with a fixed address
+
+```powershell
+# basically the same as adding a normal host, but include a mac address
+$newhost = @{ name='wapi.test.org'; ipv4addrs=@( @{} ) }
+$newhost.ipv4addrs[0].ipv4addr = '1.1.1.21'
+$newhost.ipv4addrs[0].mac = 'aa:bb:cc:11:22:21'
+
+# create the host
+$newhost | New-IBObject -type record:host
+```
+
+## Add a Fixed address
+
+```powershell
+New-IBObject -type fixedaddress -IBObject @{ipv4addr='1.1.1.21';mac='aa:bb:cc:11:22:21'}
+```
+
+## Add a Fixed address Reservtion
+
+```powershell
+New-IBObject -type fixedaddress -IBObject @{ipv4addr='1.1.1.21';mac='00:00:00:00:00:00'}
+```
