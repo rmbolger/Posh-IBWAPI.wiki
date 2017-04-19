@@ -115,3 +115,18 @@ $ipObj | select -expand objects | Get-IBObject
 # just list the names associated with that IP
 $ipObj | select -expand names
 ```
+
+## Add a HOST
+
+```powershell
+# create the object variable
+$newhost = @{ name='wapi.test.org'; ipv4addrs=@( @{ ipv4addr='1.1.1.21' } ) }
+
+# Note: `configure_for_dns` defaults to $true which means the 'test.org' DNS zone for this
+# host must be managed by Infoblox for the call to succeed. Otherwise, you must set configure_for_dns=$false.
+
+# Note: the network containing the specified IP must also be managed by Infoblox for the call to succeed.
+
+# create the host
+$newhost | New-IBObject -type record:host
+```
