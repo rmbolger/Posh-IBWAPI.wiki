@@ -321,3 +321,22 @@ $myhost | Set-IBObject -template @{aliases=@('remote2')}
 New-IBObject -type record:cname -IBObject @{name='cname.test.org';canonical='wapi.test.org'}
 ```
 
+## DELETE a CNAME
+
+```powershell
+# get a reference to the existing object
+$myCname = Get-IBObject -type record:cname -filters 'name=cname.test.org'
+
+# delete it
+$myCname | Remove-IBObject
+```
+
+## Move a CNAME to point to a new canonical
+
+```powershell
+# get a reference to the existing object
+$myCname = Get-IBObject -type record:cname -filters 'name=cname.test.org'
+
+# set a new canonical
+$myCname | Set-IBObject -template @{canonical='wapi-new.test.org'}
+```
