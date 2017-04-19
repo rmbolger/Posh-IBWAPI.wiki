@@ -81,3 +81,18 @@ $testhost | Add-Member @{comment='my test host'}
 $testhost | Set-IBObject
 ```
 
+## Search for HOST by name
+
+```powershell
+# case-sensitive exact match using '='
+Get-IBObject -type record:host -filters 'name=my.fqdn.org'
+
+# case-insensitive exact match using ':='
+Get-IBObject -type record:host -filters 'name:=my.fqdn.org'
+
+# case-sensitive Regex partial match using '~='
+Get-IBObject -type record:host -filters 'name~=my'
+
+# case-insensitive Regex partial match using ':~='
+Get-IBObject -type record:host -filters 'name:~=my'
+```
