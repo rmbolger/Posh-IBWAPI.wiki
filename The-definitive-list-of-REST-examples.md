@@ -164,3 +164,44 @@ $template = @{ 'ipv4addrs-' = @( @{ ipv4addr='2.2.2.22' } ) }
 # save the change using an existing $myhost variable returned by Get-IBObject
 $myhost | Set-IBObject -template $template
 ```
+
+## Add a HOST with next_available IP address from a network
+
+```powershell
+# create the object variable
+$newhost = @{ name='wapi.test.org'; ipv4addrs=@( @{ ipv4addr='func:nextavailableip:10.1.1.0/24' } ) }
+
+# 'func:' syntax also supports these forms:
+# func:nextavailableip:network/ZG54dfgsrDFEFfsfsLzA:10.0.0.0/8/default
+# func:nextavailableip:10.0.0.0/8
+# func:nextavailableip:10.0.0.0/8,external
+# func:nextavailableip:10.0.0.3-10.0.0.10
+
+# OR you can use the longhand form
+$newhost = @{ name='wapi.test.org'; ipv4addrs=@( @{ ipv4addr=@{} } ) }
+$newhost.ipv4addrs[0].ipv4addr._function = 'next_available_ip'
+$newhost.ipv4addrs[0].ipv4addr._object_field = 'value'
+$newhost.ipv4addrs[0].ipv4addr._object = '10.1.1.0/24'
+$newhost.ipv4addrs[0].ipv4addr._parameters = @{ num=1; exclude=@('10.1.1.50','10.1.1.60') }
+
+# create the host
+$newhost | New-IBObject -type record:host
+```
+
+## Add a HOST with next_available IP address from a network using a complex search (e.g Extensible Attributes)
+
+```powershell
+# This is similar to the previous example using longhand form
+# But you need to pass the search criteria in the `_object_parameters` field
+# Note also that `_object` changes from a reference to a type
+$newhost = @{ name='wapi.test.org'; ipv4addrs=@( @{ ipv4addr=@{} } ) }
+$newhost.ipv4addrs[0].ipv4addr._function = 'next_available_ip'
+$newhost.ipv4addrs[0].ipv4addr._object_field = 'value'
+$newhost.ipv4addrs[0].ipv4addr._object = 'network'
+$newhost.ipv4addrs[0].ipv4addr._object_parameters = @{ '*Site'='Santa Clara' }
+$newhost.ipv4addrs[0].ipv4addr._parameters = @{ num=1; exclude=@('10.1.1.50','10.1.1.60') }
+
+# create the host
+$newhost | New-IBObject -type record:host
+```
+
