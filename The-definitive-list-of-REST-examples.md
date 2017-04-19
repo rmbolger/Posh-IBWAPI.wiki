@@ -285,3 +285,39 @@ $myhost | Set-IBObject -template @{extattrs=@{Site=@{value='East'}}}
 Get-IBObject -type record:host -filters '*Floor=3rd' | 
   Set-IBObject -template @{extattrs=@{Floor=@{value='5th'}}}
 ```
+
+## Add a HOST with aliases
+
+```powershell
+# create the object variable
+$newhost = @{ name='wapialiased.test.org'; ipv4addrs=@( @{ ipv4addr='1.1.1.21' } ) }
+$newhost.aliases = @('remote','pointer')
+
+# create the host
+$newhost | New-IBObject -type record:host
+```
+
+## Get all the aliases on a host
+
+```powershell
+Get-IBObject -type record:host -filters 'name=wapialiased.test.org' -fields 'aliases' -base
+```
+
+## Remove or modify aliases from a host
+
+```powershell
+# using a $myhost variable returned by Get-IBObject
+
+# remove all existing aliases by sending an empty list
+$myhost | Set-IBObject -template @{aliases=@()}
+
+# or modify by sending a new list
+$myhost | Set-IBObject -template @{aliases=@('remote2')}
+```
+
+## Add a CNAME
+
+```powershell
+New-IBObject -type record:cname -IBObject @{name='cname.test.org';canonical='wapi.test.org'}
+```
+
