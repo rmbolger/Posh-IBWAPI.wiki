@@ -148,3 +148,19 @@ Remove-IBOBject -ref 'record:host/ZG5zLmhvc3QkLm5vbl9ETlNfaG'
 ## Update a host, or change the IP address
 
 (See the examples in [The Basics](#the-basics))
+
+## Add/Remove IP addresses from a host without altering the original list
+
+```powershell
+# add with `ipv4addrs+` in your change template
+$template = @{ 'ipv4addrs+' = @( @{ ipv4addr='2.2.2.22' }, @{ ipv4addr='4.4.4.24' } ) }
+
+# save the change using a known object reference
+Set-IBObject -ref 'record:host/ZG5zLmhvc3QkLl9kZWZhdWx0Lm9yZy5naC53YXBp' -template $template
+
+# remove with `ipv4addrs-' in your change template
+$template = @{ 'ipv4addrs-' = @( @{ ipv4addr='2.2.2.22' } ) }
+
+# save the change using an existing $myhost variable returned by Get-IBObject
+$myhost | Set-IBObject -template $template
+```
