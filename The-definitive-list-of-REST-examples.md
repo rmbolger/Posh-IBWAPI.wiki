@@ -109,7 +109,8 @@ Get-IBObject -type fixedaddress -filters 'mac=aa:bb:cc:11:22:33' -fields 'mac' -
 ```powershell
 $ipObj = Get-IBObject -type ipv4address -filters 'status=USED','ip_address=1.1.1.1'
 
-# query additional details for each referenced object
+# the object references are stored in the 'objects' field, but we can
+# also query for additional information
 $ipObj | select -expand objects | Get-IBObject
 
 # just list the names associated with that IP
@@ -130,3 +131,20 @@ $newhost = @{ name='wapi.test.org'; ipv4addrs=@( @{ ipv4addr='1.1.1.21' } ) }
 # create the host
 $newhost | New-IBObject -type record:host
 ```
+
+## Delete a HOST
+
+```powershell
+# search for the host we want to delete
+$delHost = Get-IBObject -type record:host -filters 'name=wapi.test.org'
+
+# delete it
+$delHost | Remove-IBObject
+
+# or delete it directly using an already known object reference
+Remove-IBOBject -ref 'record:host/ZG5zLmhvc3QkLm5vbl9ETlNfaG'
+```
+
+## Update a host, or change the IP address
+
+(See the examples in [The Basics](#the-basics))
