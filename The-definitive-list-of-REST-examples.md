@@ -359,3 +359,23 @@ $newNet.members += @{'_struct'='dhcpmember'; ipv4addr='192.168.1.3'}
 # create the network
 $newNet | New-IBObject -type network
 ```
+
+## Add a DHCP range
+
+```powershell
+# build the range object
+$newRange = @{ start_addr='45.0.46.20'; end_addr='45.0.46.101' }
+$newRange.server_association_type = 'MEMBER'
+$newRange.member = @{ '_struct'='dhcpmember'; ipv4addr='192.168.1.3' }
+
+# create the range
+$newRange = New-IBObject -type range
+```
+
+## Add a DHCP reserved range
+
+```powershell
+# If you don't assign a member, the range just gets created as 'reserved'
+New-IBObject -type range -IBObject @{ start_addr='45.0.46.20'; end_addr='45.0.46.101' }
+```
+
