@@ -223,7 +223,7 @@ $newhost | New-IBObject -type record:host
 New-IBObject -type fixedaddress -IBObject @{ipv4addr='1.1.1.21';mac='aa:bb:cc:11:22:21'}
 ```
 
-## Add a Fixed address Reservtion
+## Add a Fixed address Reservation
 
 ```powershell
 New-IBObject -type fixedaddress -IBObject @{ipv4addr='1.1.1.21';mac='00:00:00:00:00:00'}
