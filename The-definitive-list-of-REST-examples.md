@@ -279,4 +279,7 @@ Get-IBObject -type record:host -filters '*Floor=3rd' -fields 'extattrs'
 ```powershell
 # using a $myhost variable returned by Get-IBObject
 $myhost | Set-IBObject -template @{extattrs=@{Site=@{value='East'}}}
+
+# combine with the previous example to change Floor from 3rd to 5th
+Get-IBObject -type record:host -filters '*Floor=3rd' | Set-IBObject -template @{extattrs=@{Floor=@{value='5th'}}}
 ```
