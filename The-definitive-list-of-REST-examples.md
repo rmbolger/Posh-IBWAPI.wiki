@@ -103,3 +103,15 @@ Get-IBObject -type record:host -filters 'name:~=my'
 # return base fields + mac
 Get-IBObject -type fixedaddress -filters 'mac=aa:bb:cc:11:22:33' -fields 'mac' -base
 ```
+
+## Search for objects associated with a specific IP address
+
+```powershell
+$ipObj = Get-IBObject -type ipv4address -filters 'status=USED','ip_address=1.1.1.1'
+
+# query additional details for each referenced object
+$ipObj | select -expand objects | Get-IBObject
+
+# just list the names associated with that IP
+$ipObj | select -expand names
+```
