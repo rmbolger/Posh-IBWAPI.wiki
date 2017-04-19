@@ -87,12 +87,19 @@ $testhost | Set-IBObject
 # case-sensitive exact match using '='
 Get-IBObject -type record:host -filters 'name=my.fqdn.org'
 
-# case-insensitive exact match using ':='
+# case-insensitive exact match using ':=' (Requires WAPI 1.4+)
 Get-IBObject -type record:host -filters 'name:=my.fqdn.org'
 
 # case-sensitive Regex partial match using '~='
 Get-IBObject -type record:host -filters 'name~=my'
 
-# case-insensitive Regex partial match using ':~='
+# case-insensitive Regex partial match using ':~=' (Requires WAPI 1.4+)
 Get-IBObject -type record:host -filters 'name:~=my'
+```
+
+## Search for FixedAddress by MAC
+
+```powershell
+# return base fields + mac
+Get-IBObject -type fixedaddress -filters 'mac=aa:bb:cc:11:22:33' -fields 'mac' -base
 ```
