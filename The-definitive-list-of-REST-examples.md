@@ -340,3 +340,21 @@ $myCname = Get-IBObject -type record:cname -filters 'name=cname.test.org'
 # set a new canonical
 $myCname | Set-IBObject -template @{canonical='wapi-new.test.org'}
 ```
+
+## Add a network or a container
+
+```powershell
+# NIOS will auto create the container if it needs to
+New-IBObject -type network -IBObject @{network='45.0.45.0/24'}
+```
+
+## Add a network and assign to a member
+
+```powershell
+# build the object variable
+$newNet = @{network='45.0.46.0/24'; members=@()}
+$newNet.members[0] = @{'_struct'='dhcpmember'; ipv4addr='192.168.1.3'}
+
+# create the network
+$newNet | New-IBObject -type network
+```
