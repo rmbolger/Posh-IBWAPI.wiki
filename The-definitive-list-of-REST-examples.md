@@ -228,3 +228,9 @@ New-IBObject -type fixedaddress -IBObject @{ipv4addr='1.1.1.21';mac='aa:bb:cc:11
 ```powershell
 New-IBObject -type fixedaddress -IBObject @{ipv4addr='1.1.1.21';mac='00:00:00:00:00:00'}
 ```
+
+## Search for a subnet
+
+```powershell
+$subnet = Get-IBObject -type network -filters 'network=1.1.1.0/24'
+```
