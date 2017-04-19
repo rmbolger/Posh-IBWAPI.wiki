@@ -234,3 +234,36 @@ New-IBObject -type fixedaddress -IBObject @{ipv4addr='1.1.1.21';mac='00:00:00:00
 ```powershell
 $subnet = Get-IBObject -type network -filters 'network=1.1.1.0/24'
 ```
+
+## Get Next Available address from a subnet
+
+```powershell
+# using the $subnet variable returned from Get-IBObject
+$subnet | Invoke-IBFunction -name 'next_available_ip' -args @{num=1}
+
+# and if you just want the raw values
+$subnet | Invoke-IBFunction -name 'next_available_ip' -args @{num=1} | Select -expand ips
+```
+
+## Get the next 5 IP addresses
+
+```powershell
+# using the $subnet variable returned from Get-IBObject
+$subnet | Invoke-IBFunction -name 'next_available_ip' -args @{num=5}
+
+# and if you just want the raw values
+$subnet | Invoke-IBFunction -name 'next_available_ip' -args @{num=5} | Select -expand ips
+```
+
+## Get all the addresses (and records) in a subnet
+
+```powershell
+Get-IBObject -type ipv4address -filters 'network=1.1.1.0/24'
+```
+
+## Get all the IP addresses in a given range
+
+```powershell
+Get-IBObject -type ipv4address -filters 'ip_address>=1.1.1.1','ip_address<=1.1.1.10'
+```
+
