@@ -424,7 +424,7 @@ $fwdZone | New-IBObject -type zone_forward
 Get-IBObject -type grid | Invoke-IBFunction -name requestrestartservicestatus -args @{service_option='ALL'}
 
 # Now get the updated restartservicestatus object
-# If the status is REQUESTING for things, wait a few seconds and try again
+# If the status for things is REQUESTING, wait a few seconds and try again
 Get-IBObject -type restartservicestatus
 ```
 
@@ -432,5 +432,20 @@ Get-IBObject -type restartservicestatus
 
 ```powershell
 Get-IBObject -type grid | Invoke-IBFunction -name restartservices -args @{member_order='SIMULTANEOUSLY';service_option='ALL'}
+```
+
+## Export a database
+
+```powershell
+# request a download token and URL
+$dl = Invoke-IBFunction -ref fileop -name getgriddata -args @{type='BACKUP'}
+
+# download the file
+Invoke-IBWAPI -Uri $dl.url -ContentType 'application/force-download' `
+              -WebSession (Get-IBWAPIConfig).WebSession `
+              -OutFile .\backup.bak
+
+# inform Infoblox that the download is complete
+Invoke-IBFunction -ref fileop -name downloadcomplete -args @{token=$dl.token}
 ```
 
