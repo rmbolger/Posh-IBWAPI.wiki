@@ -449,3 +449,33 @@ Invoke-IBWAPI -Uri $dl.url -ContentType 'application/force-download' `
 Invoke-IBFunction -ref fileop -name downloadcomplete -args @{token=$dl.token}
 ```
 
+## Export a CSV file
+
+```powershell
+# request a download token and URL
+$dl = Invoke-IBFunction -ref fileop -name csv_export -args @{_object='record:host'}
+
+# download the file
+Invoke-IBWAPI -Uri $dl.url -ContentType 'application/force-download' `
+              -WebSession (Get-IBWAPIConfig).WebSession `
+              -OutFile .\backup.bak
+
+# inform Infoblox that the download is complete
+Invoke-IBFunction -ref fileop -name downloadcomplete -args @{token=$dl.token}
+```
+
+## Export the results of a WAPI call
+
+And save the data to disk. (Yes, you can cache results)
+
+```powershell
+# build the args object
+$funcArgs = @{ _encoding='JSON'; _filename='allhosts.corp.org.json';
+               _object='record:host'; _return_fields='name,extattrs';
+               zone='corp.org' }
+
+# call the function
+Invoke-IBFunction -ref fileop -name read -args $funcArgs
+
+# The file will be in a folder 'wapi_output' in the HTTP file distribution
+```
