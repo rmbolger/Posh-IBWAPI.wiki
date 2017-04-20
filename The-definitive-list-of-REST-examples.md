@@ -8,12 +8,12 @@ All examples assume you have already configured common connection settings with 
 Set-IBWAPIConfig -host gridmaster.test.com -ver latest -cred (Get-Credential)
 ```
 
-Functions generally output zero or more `PSCustomObject` objects natively parsed from the WAPI's JSON output. In the examples below, these objects may be displayed in their original JSON notation for readability. While trying the examples on your own, it can be helpful to convert your own result objects to JSON as well. For example:
+Functions generally output zero or more `PSCustomObject` objects natively parsed from the WAPI's JSON output or raw object reference strings. While trying the examples on your own, it can be helpful to convert your own result objects to JSON for better readability. For example:
 
 ```powershell
 $hosts = Get-IBObject -type record:host
 # output the first host result as JSON
-$hosts[0] | ConvertTo-Json
+$hosts[0] | ConvertTo-Json -Depth 5
 ```
 
 # The definitive list of REST examples
@@ -34,7 +34,7 @@ If you want to modify an object, you have to use a `Get-IBObject` to read it fir
 # Get a specific host by name (case-insensitive)
 $testhost = Get-IBObject -type record:host -filters 'name:=test_host.test.com'
 
-# $testhost contains
+# $testhost looks like the following when converted to JSON
 {
     "_ref":  "record:host/ZG5zLmhvc3QkLjEubmV0LmR2b2x2ZS5leHRucw:test_host.test.com/default",
     "ipv4addrs":  [
@@ -62,7 +62,7 @@ $template = @{ipv4addrs=@(${ipv4addr='1.1.1.2'})}
 $testhost | Set-IBObject -template $template
 
 # this also works when you only have a copy of the _ref string
-Set-IBObject -ref 'record:host/ZG5zLmhvc3QkLjEubmV0LmR2b2x2ZS5leHRucw' -template $template
+Set-IBObject -ref 'record:host/ZG5zLmhvc3QkLjEubmV0LmR2b2x2ZS5' -template $template
 ```
 
 The second way involves modifying the variable and then piping it to `Set-IBObject` by itself. This has a tendency to be more difficult because read-only fields in the original variable need to be removed or an error will be thrown. It can also be more tedious to add fields if the original variable doesn't contain the fields you want to edit. However, this way can also be easier if you're changing many objects in a more algorithmic way; such as modifying a set of hostnames using string replacement.
@@ -123,10 +123,12 @@ $ipObj | select -expand names
 # build the host variable
 $newhost = @{ name='wapi.test.org'; ipv4addrs=@( @{ ipv4addr='1.1.1.21' } ) }
 
-# Note: `configure_for_dns` defaults to $true which means the 'test.org' DNS zone for this
-# host must be managed by Infoblox for the call to succeed. Otherwise, you must set configure_for_dns=$false.
+# Note: `configure_for_dns` defaults to $true which means the 'test.org' DNS zone for
+# this host must be managed by Infoblox for the call to succeed. Otherwise, you must
+# set configure_for_dns=$false in the host variable.
 
-# Note: the network containing the specified IP must also be managed by Infoblox for the call to succeed.
+# Note: the network containing the specified IP must also be managed by Infoblox for 
+# the call to succeed.
 
 # create the host
 $newhost | New-IBObject -type record:host
@@ -156,7 +158,7 @@ Remove-IBOBject -ref 'record:host/ZG5zLmhvc3QkLm5vbl9ETlNfaG'
 $template = @{ 'ipv4addrs+' = @( @{ ipv4addr='2.2.2.22' }, @{ ipv4addr='4.4.4.24' } ) }
 
 # save the change using a known object reference
-Set-IBObject -ref 'record:host/ZG5zLmhvc3QkLl9kZWZhdWx0Lm9yZy5naC53YXBp' -template $template
+Set-IBObject -ref 'record:host/ZG5zLmhvc3QkLl9kZWZhdWx0Lm9yZy5naC' -template $template
 
 # remove with `ipv4addrs-' in your change template
 $template = @{ 'ipv4addrs-' = @( @{ ipv4addr='2.2.2.22' } ) }
@@ -169,7 +171,8 @@ $myhost | Set-IBObject -template $template
 
 ```powershell
 # create the host variable
-$newhost = @{ name='wapi.test.org'; ipv4addrs=@( @{ ipv4addr='func:nextavailableip:10.1.1.0/24' } ) }
+$newhost = @{ name='wapi.test.org'; ipv4addrs=@( @{} ) }
+$newhost.ipv4addrs[0].ipv4addr = 'func:nextavailableip:10.1.1.0/24'
 
 # 'func:' syntax also supports these forms:
 # func:nextavailableip:network/ZG54dfgsrDFEFfsfsLzA:10.0.0.0/8/default
@@ -318,7 +321,8 @@ $myhost | Set-IBObject -template @{aliases=@('remote2')}
 ## Add a CNAME
 
 ```powershell
-New-IBObject -type record:cname -IBObject @{name='cname.test.org';canonical='wapi.test.org'}
+$cname = @{name='cname.test.org';canonical='wapi.test.org'}
+New-IBObject -type record:cname -IBObject $cname
 ```
 
 ## DELETE a CNAME
@@ -421,7 +425,8 @@ $fwdZone | New-IBObject -type zone_forward
 ```powershell
 # First make a function call to 'refresh the restartservicestatus object'
 # (this doesn't return any data)
-Get-IBObject -type grid | Invoke-IBFunction -name requestrestartservicestatus -args @{service_option='ALL'}
+Get-IBObject -type grid | 
+    Invoke-IBFunction -name requestrestartservicestatus -args @{service_option='ALL'}
 
 # Now get the updated restartservicestatus object
 # If the status for things is REQUESTING, wait a few seconds and try again
@@ -431,7 +436,8 @@ Get-IBObject -type restartservicestatus
 ## Restart services
 
 ```powershell
-Get-IBObject -type grid | Invoke-IBFunction -name restartservices -args @{member_order='SIMULTANEOUSLY';service_option='ALL'}
+$restartArgs = @{member_order='SIMULTANEOUSLY';service_option='ALL'}
+Get-IBObject -type grid | Invoke-IBFunction -name restartservices -args $restartArgs
 ```
 
 ## Export a database
