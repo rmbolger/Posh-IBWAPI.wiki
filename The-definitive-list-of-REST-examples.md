@@ -395,6 +395,9 @@ Set-IBObject -ref 'network/ZG5zLm5l...' -template $zoneAssoc
 ```powershell
 # assuming you have the network object reference string already
 Get-IBObject -ref 'network/ZG5zLm5l...' -fields 'zone_associations' -base
+
+# or not
+Get-IBObject -type network -filters 'network=45.0.46.0/24' -fields 'zone_associations' -base
 ```
 
 ## Add a zone, of type forward
@@ -412,3 +415,22 @@ $fwdZone.forwarding_servers += @{ name='infoblox1.localdomain' }
 # create the zone
 $fwdZone | New-IBObject -type zone_forward
 ```
+
+## Get "restart status" of grid services
+
+```powershell
+# First make a function call to 'refresh the restartservicestatus object'
+# (this doesn't return any data)
+Get-IBObject -type grid | Invoke-IBFunction -name requestrestartservicestatus -args @{service_option='ALL'}
+
+# Now get the updated restartservicestatus object
+# If the status is REQUESTING for things, wait a few seconds and try again
+Get-IBObject -type restartservicestatus
+```
+
+## Restart services
+
+```powershell
+Get-IBObject -type grid | Invoke-IBFunction -name restartservices -args @{member_order='SIMULTANEOUSLY';service_option='ALL'}
+```
+
