@@ -1,6 +1,6 @@
 # Frequently Asked Questions (FAQ)
 
-## Will this work cross platform on Powershell Core?
+## Does Posh-IBWAPI work cross platform on Powershell Core?
 
 As of April 2017, Powershell Core is still in Alpha status and I haven't really had time to test it extensively yet. There are a few known issues such as [#2511](https://github.com/PowerShell/PowerShell/issues/2511) that revolve are SSL/TLS problems that break things if you need to use `-IgnoreCertificateValidation`. But everything else basically just wraps `Invoke-RestMethod`. So if that works, the module should work as well.
 
