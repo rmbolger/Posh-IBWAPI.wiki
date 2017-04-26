@@ -2,10 +2,10 @@
 
 This page will attempt to be a "ported" version of the [Infoblox community](https://community.infoblox.com) post of the same name using Posh-IBWAPI functions. The original version can be found here: <https://community.infoblox.com/t5/API-Integration/The-definitive-list-of-REST-examples/td-p/1214>
 
-All examples assume you have already configured common connection settings with `Set-IBWAPIConfig`. For example:
+All examples assume you have already configured common connection settings with `Set-IBWAPIConfig`. If you're still using the default self-signed Infoblox certificates, don't forget to include `-IgnoreCertificateValidation`. For example:
 
 ```powershell
-Set-IBWAPIConfig -host gridmaster.test.com -ver latest -cred (Get-Credential)
+Set-IBWAPIConfig -host gridmaster.test.com -ver latest -cred (Get-Credential) -IgnoreCert
 ```
 
 Functions generally output zero or more `PSCustomObject` objects natively parsed from the WAPI's JSON output or raw object reference strings. While trying the examples on your own, it can be helpful to convert your own result objects to JSON for better readability. For example:
