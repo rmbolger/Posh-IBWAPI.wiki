@@ -12,3 +12,8 @@ Your Infoblox is either still using a self-signed SSL certificate or the custom 
 
 There's a `-Depth` parameter that "specifies how many levels of contained objects are included in the JSON representation". The default is 2 which is insufficient for some Infoblox objects. I usually set it to 5 just to be safe.
 
+## -IgnoreCertificateValidation not working consistently when used in the same session as VMware PowerCLI
+
+There is unfortunately no native support in `Invoke-RestMethod` (or any related cmdlet) for per-call disabling of certificate validation. Validation logic is controlled globally at the .NET level on a per-session basis in [System.Net.ServicePointManager](https://msdn.microsoft.com/en-us/library/system.net.servicepointmanager(v=vs.110).aspx). In order to mimic a per-call disable flag, we're essentially disabling cert validation globally just long enough to make our call to `Invoke-RestMethod` and then setting it back to the default functionality.  But our ServicePointManager tweaks seem to sometimes conflict with whatever VMware is doing with PowerCLI to disable certificate validation.
+
+The current recommendation is to just let PowerCLI take care of disabling validation and skip using the option in Posh-IBWAPI.
