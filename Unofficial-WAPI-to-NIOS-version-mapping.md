@@ -1,5 +1,3 @@
-# Unofficial WAPI to NIOS version mapping
-
 This is mostly for my own reference so I don't continually have to look it up elsewhere. Feel free to submit corrections/updates.
 
 |WAPI version|NIOS version|
