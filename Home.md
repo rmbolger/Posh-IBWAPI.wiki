@@ -4,6 +4,7 @@ Welcome to the Posh-IBWAPI wiki!
 
 [[The definitive list of REST examples|The definitive list of REST examples]]
 
+[[Guide to Get-IBSchema]]
+
 [[Unofficial WAPI to NIOS version mapping]]
 
-[[Guide to Get-IBSchema]]
