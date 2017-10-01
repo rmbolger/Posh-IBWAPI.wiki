@@ -143,4 +143,189 @@ FUNCTIONS
     restartservices(restart_option, service_option)
 ```
 
-TO BE CONTINUED
+# Filtering Results
+
+The full output of some objects can be pretty long and while you could just pipe the output to `more` to get a paged view, you can also use `-Fields`, `-NoFields`, `-Operations`, `-Functions`, and `-NoFunctions` to limit the output.
+
+`-Fields` takes a string array (optionally with wildcards) and filters the field list to only those fields that match at least one of the strings. So if you wanted to filter IP and NAT related fields on the `member` example above, you could do this:
+
+```
+PS C:\> Get-IBSchema member -Fields ip*,nat*
+
+OBJECT
+    member (WAPI 2.7)
+
+RESTRICTIONS
+    scheduling, csv
+
+FIELD              TYPE          SUPPORTS BASE SEARCH
+-----              ----          -------- ---- ------
+ipv4_address       string            S         =
+ipv6_address       string            S         =
+ipv6_setting       ipv6setting   RWU
+ipv6_static_routes ipv6setting[] RWU
+nat_setting        natsetting    RWU
+
+FUNCTIONS
+    capture_traffic_control(action, interface, seconds_to_run)
+    capture_traffic_status() => status, file_exists, file_size
+    create_token() => pnode_tokens
+    member_admin_operation(operation)
+    read_token() => pnode_tokens
+    requestrestartservicestatus(service_option)
+    restartservices(restart_option, service_option)
+```
+
+And if you wanted to exclude the functions from the output, just add the `-NoFunctions` switch:
+
+```
+PS C:\> Get-IBSchema member -Fields ip*,nat* -NoFunctions
+
+OBJECT
+    member (WAPI 2.7)
+
+RESTRICTIONS
+    scheduling, csv
+
+FIELD              TYPE          SUPPORTS BASE SEARCH
+-----              ----          -------- ---- ------
+ipv4_address       string            S         =
+ipv6_address       string            S         =
+ipv6_setting       ipv6setting   RWU
+ipv6_static_routes ipv6setting[] RWU
+nat_setting        natsetting    RWU
+```
+
+`-Operations` is used to filter fields by the operations they support in the SUPPORTS column. It also takes a string array (no wildcards) comprised of letter codes you want to limit the results to. So if you only wanted to return the fields that are searchable, you could do this:
+
+```
+PS C:\> Get-IBSchema member -Operations s -NoFunctions
+
+OBJECT
+    member (WAPI 2.7)
+
+RESTRICTIONS
+    scheduling, csv
+
+FIELD                       TYPE     SUPPORTS BASE SEARCH
+-----                       ----     -------- ---- ------
+comment                     string   RWU S         :=~
+config_addr_type            enum     RWU S    X    =
+enable_ha                   bool     RWU S         =
+enable_ro_api_access        bool     RWU S         =
+host_name                   string   RWU S    X    :=~
+ipv4_address                string       S         =
+ipv6_address                string       S         =
+master_candidate            bool     RWU S         =
+platform                    enum     RWU S    X    =
+preserve_if_owns_delegation bool     RWU S         =
+router_id                   uint     RWU S         =
+service_type_configuration  enum     RWU S    X    =
+```
+
+If you're done checking field details and want to know about specific functions, `-Functions` works the same way as `-Fields` and `-NoFields` works the same way as `-NoFunctions`. So let's say you want to see the traffic capture related functions for `member`, you could do something like this:
+
+```
+PS C:\> Get-IBSchema member -Functions capture* -NoFields
+
+OBJECT
+    member (WAPI 2.7)
+
+RESTRICTIONS
+    scheduling, csv
+
+FUNCTIONS
+    capture_traffic_control(action, interface, seconds_to_run)
+    capture_traffic_status() => status, file_exists, file_size
+```
+
+# Detailed View
+
+The default view of fields and functions is intended to be a quick reference. But particularly for functions, sometimes you need more detail. For that, you can use the `-Detailed` switch:
+
+```
+PS C:\> Get-IBSchema member -Functions capture* -NoFields -Detailed
+
+OBJECT
+    member (WAPI 2.7)
+
+RESTRICTIONS
+    scheduling, csv
+
+FUNCTIONS
+
+    ----------------------------------------------------------
+    capture_traffic_control
+    ----------------------------------------------------------
+        Starts/Stops a traffic capture session on the specified member node.
+
+    INPUTS
+
+        action <{ START | STOP }>
+            The traffic capture action.
+
+        interface <{ ALL | HA | LAN1 | LAN2 | MGMT }>
+            The interface on which the traffic is captured.
+
+        seconds_to_run <uint>
+            The number of seconds for which the traffic capture is going to run.
+
+    ----------------------------------------------------------
+    capture_traffic_status
+    ----------------------------------------------------------
+        Gets traffic capture status on the specified member node.
+
+    OUTPUTS
+
+        status <{ STOPPED | RUNNING | UNKNOWN }>
+            The status of the capture operation for the member.
+
+        file_exists <bool>
+            Determines if the capture file for the member exist or not.
+
+        file_size <uint>
+            The size of the traffic capture file for the member.
+```
+
+It can also help to get details for fields as well. Let's add the `-Detailed` flag to one of our previous examples:
+
+```
+PS C:\> Get-IBSchema member -Fields ip*,nat* -NoFunctions -Detailed
+OBJECT
+    member (WAPI 2.7)
+
+RESTRICTIONS
+    scheduling, csv
+
+FIELDS
+    ipv4_address <string>
+        The member's IPv4 Address.
+
+        Supports: Search
+
+        This field is available for search via:
+            '=' (exact equality)
+
+    ipv6_address <string>
+        The member's IPv6 Address.
+
+        Supports: Search
+
+        This field is available for search via:
+            '=' (exact equality)
+
+    ipv6_setting <ipv6setting>
+        IPV6 setting for member.
+
+        Supports: Read, Write, Update
+
+    ipv6_static_routes <ipv6setting[]>
+        List of IPv6 static routes.
+
+        Supports: Read, Write, Update
+
+    nat_setting <natsetting>
+        NAT settings for the member.
+
+        Supports: Read, Write, Update
+```
