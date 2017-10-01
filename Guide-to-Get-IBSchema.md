@@ -329,3 +329,37 @@ FIELDS
 
         Supports: Read, Write, Update
 ```
+
+# Raw Output and HTML Fallback
+
+For whatever reason, you may want to just get the raw schema data back instead of a pretty printed view. In that case, use the `-Raw` switch. Filtering parameters are ignored when using `-Raw`.
+
+```
+PS C:\> Get-IBSchema member -Raw
+
+cloud_additional_restrictions : {}
+fields                        : {@{doc=The active server of a Grid member.; is_array=False; name=active_position;
+                                standard_field=False; supports=r; type=System.Object[]}, @{doc=The additional IP list
+                                of a Grid member. This list contains additional interface information that can be used
+                                at the member level. Note that interface structure(s) with interface type set to
+                                'MGMT' are not supported.; is_array=True; name=additional_ip_list; schema=;
+                                standard_field=False; supports=rwu; type=System.Object[]; wapi_primitive=struct},
+                                @{doc=The BGP configuration for anycast for a Grid member.; is_array=True;
+                                name=bgp_as; schema=; standard_field=False; supports=rwu; type=System.Object[];
+                                wapi_primitive=struct}, @{doc=Starts/Stops a traffic capture session on the specified
+                                member node.; is_array=False; name=capture_traffic_control; schema=;
+                                standard_field=False; supports=rwu; type=System.Object[]; wapi_primitive=funccall}...}
+restrictions                  : {scheduling, csv}
+schema_version                : 2
+type                          : member
+version                       : 2.7
+wapi_primitive                : object
+```
+
+Until schema queries reach feature parity with the HTML docs, it may still occasionally be necessary to view the full HTML. In these cases, you can use `-LaunchHTML` as a shortcut to get to the specific object page you want to view. It will attempt to "start" the URL for that page which should open your default web browser to the location.
+
+```
+PS C:\> Get-IBSchema member -LaunchHTML
+
+# (launches browser to https://<WAPIHost>/wapidoc/objects/member.html)
+```
