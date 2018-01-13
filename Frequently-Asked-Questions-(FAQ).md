@@ -8,6 +8,10 @@ YES! As of January 2018, [PowerShell Core](https://github.com/PowerShell/PowerSh
 
 Your Infoblox is either still using a self-signed SSL certificate or the custom certificate it's using is no longer valid. You can ignore certificate validation using the `-IgnoreCertificateValidation` parameter on most functions or set it for the session using `Set-IBWAPIConfig`.
 
+## Invoke-RestMethod: SSL connect error
+
+Your Infoblox is either still using a self-signed SSL certificate or the custom certificate it's using is no longer valid. You can ignore certificate validation using the `-IgnoreCertificateValidation` parameter on most functions or set it for the session using `Set-IBWAPIConfig`.
+
 ## ConvertTo-Json doesn't seem to be converting all nested objects
 
 There's a `-Depth` parameter that "specifies how many levels of contained objects are included in the JSON representation". The default is 2 which is insufficient for some Infoblox objects. I usually set it to 5 just to be safe.
