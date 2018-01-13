@@ -18,4 +18,4 @@ There is unfortunately no native support in `Invoke-RestMethod` (or any related 
 
 The current recommendation is to just let PowerCLI take care of disabling validation and skip using the option in Posh-IBWAPI.
 
-*UPDATE* The version of `Invoke-RestMethod` included in Powershell Core 6.0 includes a `-SkipCertificateCheck` parameter which should resolve this issue at least for Core edition users. Hopefully Microsoft will back port those changes into Desktop edition eventually.
+**UPDATE:** The version of `Invoke-RestMethod` included in Powershell Core 6.0 includes a `-SkipCertificateCheck` parameter which should resolve this issue at least for Core edition users. Hopefully Microsoft will back port those changes into Desktop edition eventually.
