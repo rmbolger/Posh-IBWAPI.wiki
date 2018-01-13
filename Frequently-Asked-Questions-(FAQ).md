@@ -17,3 +17,5 @@ There's a `-Depth` parameter that "specifies how many levels of contained object
 There is unfortunately no native support in `Invoke-RestMethod` (or any related cmdlet) for per-call disabling of certificate validation. Validation logic is controlled globally at the .NET level on a per-session basis in [System.Net.ServicePointManager](https://msdn.microsoft.com/en-us/library/system.net.servicepointmanager(v=vs.110).aspx). In order to mimic a per-call disable flag, we're essentially disabling cert validation globally just long enough to make our call to `Invoke-RestMethod` and then setting it back to the default functionality.  But our ServicePointManager tweaks seem to sometimes conflict with whatever VMware is doing with PowerCLI to disable certificate validation.
 
 The current recommendation is to just let PowerCLI take care of disabling validation and skip using the option in Posh-IBWAPI.
+
+*UPDATE* The version of `Invoke-RestMethod` included in Powershell Core 6.0 includes a `-SkipCertificateCheck` parameter which should resolve this issue at least for Core edition users. Hopefully Microsoft will back port those changes into Desktop edition eventually.
