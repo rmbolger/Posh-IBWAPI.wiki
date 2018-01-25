@@ -26,7 +26,7 @@ The current recommendation is to just let PowerCLI take care of disabling valida
 
 ## Unable to load DLL 'CRYPT32.dll'
 
-As of PowerShell Core 6.0, some security related native still cmdlets such as `ConvertTo-SecureString` still depend on [Windows Data Protection API (DPAPI)](https://msdn.microsoft.com/en-us/library/ms995355.aspx) which has no equivalent on non-Windows OSes. But instead of throwing a nice'ish error about not being supported, it currently throws this error about not being able to load a Windows-specific DLL. See also PowerShell/PowerShell#1654.
+As of PowerShell Core 6.0, some security related native still cmdlets such as `ConvertTo-SecureString` still depend on [Windows Data Protection API (DPAPI)](https://msdn.microsoft.com/en-us/library/ms995355.aspx) which has no equivalent on non-Windows OSes. But instead of throwing a nice'ish error about not being supported, it currently throws this error about not being able to load a Windows-specific DLL. See also [PowerShell issue #1654](https://github.com/PowerShell/PowerShell/issues/1654).
 
 This module tries to work around those limitations on non-Windows platforms. But doing so makes the `posh-ibwapi.json` incompatible between systems. So if you have copied the config from Windows to non-Windows, you'll get this error.
 
