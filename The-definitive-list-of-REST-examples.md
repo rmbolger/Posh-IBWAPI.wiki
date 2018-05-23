@@ -289,6 +289,19 @@ Get-IBObject -type record:host -filters '*Floor=3rd' |
   Set-IBObject -template @{extattrs=@{Floor=@{value='5th'}}}
 ```
 
+## Add a value to a "List" type Extensible Attribute 
+
+```powershell
+# get the existing definition
+$listdef = Get-IBObject -type extensibleattributedef -Filters 'name=MyList' -Fields 'list_values'
+
+# add a new item to the list
+$listdef.list_values += @{value='NewValue'}
+
+# write the updated object back to Infoblox
+$listdef | Set-IBObject
+```
+
 ## Add a HOST with aliases
 
 ```powershell
