@@ -462,7 +462,7 @@ $dl = Invoke-IBFunction -ref fileop -name getgriddata -args @{type='BACKUP'}
 # download the file
 Invoke-IBWAPI -Uri $dl.url -ContentType 'application/force-download' `
               -WebSession (Get-IBWAPIConfig).WebSession `
-              -OutFile .\backup.bak
+              -OutFile .\backup.tar.gz
 
 # inform Infoblox that the download is complete
 Invoke-IBFunction -ref fileop -name downloadcomplete -args @{token=$dl.token}
@@ -477,7 +477,7 @@ $dl = Invoke-IBFunction -ref fileop -name csv_export -args @{_object='record:hos
 # download the file
 Invoke-IBWAPI -Uri $dl.url -ContentType 'application/force-download' `
               -WebSession (Get-IBWAPIConfig).WebSession `
-              -OutFile .\backup.bak
+              -OutFile .\hosts.csv
 
 # inform Infoblox that the download is complete
 Invoke-IBFunction -ref fileop -name downloadcomplete -args @{token=$dl.token}
