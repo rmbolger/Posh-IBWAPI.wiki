@@ -35,3 +35,4 @@ This is mostly for my own reference so I don't continually have to look it up el
 |2.7|8.2|
 |2.7.3|8.2.6|
 |2.9|8.3.0-1|
+|2.10|8.4.0|
