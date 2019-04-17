@@ -71,6 +71,6 @@ Send-IBFile -FunctionName uploadcertificate -Path .\myca.pem -FunctionArgs $fArg
 If you navigate to `Grid - Grid Manager - Members` in the web UI and click the `Certificates` button in the toolbar, you should see your freshly uploaded CA certificate in the list. Feel free to delete it, if this was just a test certificate.
 
 
-# A Word About Transfer Speeds
+# Regarding Transfer Speeds
 
 Historically, PowerShell is not the speediest tool for uploading or downloading large files via the web cmdlets. But there have been significant performance improvements in PowerShell Core, particularly around the web cmdlets. So if you have the choice, definitely choose PowerShell Core over legacy Windows PowerShell as this will directly impact the performance of Posh-IBWAPI. As a completely non-scientific example, a 1 GB file took roughly 23 **seconds** to downloaded in PowerShell Core 6.2 on my machine using `Invoke-WebRequest`. The same file downloaded on the same system in Windows PowerShell 5.1 took roughly 10 **minutes**. That's about a **2600%** speed increase just for using PowerShell Core.
