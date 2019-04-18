@@ -455,6 +455,14 @@ Get-IBObject -type grid | Invoke-IBFunction -name restartservices -args $restart
 
 ## Export a database
 
+In version 2.x:
+
+```powershell
+Receive-IBFile -FunctionName getgriddata -OutFile .\backup.tar.gz -FunctionArgs @{type='BACKUP'}
+```
+
+In version 1.x:
+
 ```powershell
 # request a download token and URL
 $dl = Invoke-IBFunction -ref fileop -name getgriddata -args @{type='BACKUP'}
@@ -469,6 +477,14 @@ Invoke-IBFunction -ref fileop -name downloadcomplete -args @{token=$dl.token}
 ```
 
 ## Export a CSV file
+
+In version 2.x:
+
+```powershell
+Receive-IBFile -FunctionName csv_export -OutFile .\hosts.csv -FunctionArgs @{_object='record:host'}
+```
+
+In version 1.x:
 
 ```powershell
 # request a download token and URL
