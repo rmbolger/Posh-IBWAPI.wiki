@@ -6,11 +6,11 @@ YES! As of January 2018, [PowerShell Core](https://github.com/PowerShell/PowerSh
 
 ## The underlying connection was closed: Cloud not establish trust relationship for the SSL/TLS secure channel.
 
-Your Infoblox is either still using a self-signed SSL certificate or the custom certificate it's using is no longer valid. You can ignore certificate validation using the `-SkipCertificateCheck` parameter on most functions or set it for the session using `Set-IBConfig`.
+Your Infoblox is either still using a self-signed SSL certificate or the custom certificate it's using is no longer valid. You can ignore certificate validation using the `-SkipCertificateCheck` parameter on most functions or set it in your connection profile using `Set-IBConfig`.
 
 ## Invoke-RestMethod: SSL connect error
 
-Your Infoblox is either still using a self-signed SSL certificate or the custom certificate it's using is no longer valid. You can ignore certificate validation using the `-SkipCertificateCheck` parameter on most functions or set it for the session using `Set-IBConfig`.
+Your Infoblox is either still using a self-signed SSL certificate or the custom certificate it's using is no longer valid. You can ignore certificate validation using the `-SkipCertificateCheck` parameter on most functions or set it in your connection profile using `Set-IBConfig`.
 
 ## ConvertTo-Json doesn't seem to be converting all nested objects
 
@@ -29,6 +29,8 @@ The current recommendation is to just let PowerCLI take care of disabling valida
 As of PowerShell Core 6.0, some security related native still cmdlets such as `ConvertTo-SecureString` still depend on [Windows Data Protection API (DPAPI)](https://msdn.microsoft.com/en-us/library/ms995355.aspx) which has no equivalent on non-Windows OSes. But instead of throwing a nice'ish error about not being supported, it currently throws this error about not being able to load a Windows-specific DLL. See also [PowerShell issue #1654](https://github.com/PowerShell/PowerShell/issues/1654).
 
 This module tries to work around those limitations on non-Windows platforms. But doing so makes the `posh-ibwapi.json` incompatible between systems. So if you have copied the config from Windows to non-Windows, you'll get this error.
+
+The error should no longer occur in PowerShell Core 6.2+. But the configs are still not portable between OSes.
 
 ## Key not valid for use in specified state
 
