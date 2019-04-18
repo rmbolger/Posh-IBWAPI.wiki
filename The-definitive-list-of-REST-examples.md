@@ -2,10 +2,10 @@
 
 This page will attempt to be a "ported" version of the [Infoblox community](https://community.infoblox.com) post of the same name using Posh-IBWAPI functions. The original version can be found here: <https://community.infoblox.com/t5/API-Integration/The-definitive-list-of-REST-examples/td-p/1214>
 
-All examples assume you have already configured common connection settings with `Set-IBWAPIConfig`. If you're still using the default self-signed Infoblox certificates, don't forget to include `-SkipCertificateCheck`. For example:
+All examples assume you have already configured common connection settings with `Set-IBConfig`. If you're still using the default self-signed Infoblox certificates, don't forget to include `-SkipCertificateCheck`. For example:
 
 ```powershell
-Set-IBWAPIConfig -host gridmaster.test.com -ver latest -cred (Get-Credential) -SkipCertificateCheck
+Set-IBConfig -ProfileName mygrid -host gridmaster.test.com -ver latest -cred (Get-Credential) -SkipCertificateCheck
 ```
 
 Functions generally output zero or more `PSCustomObject` objects natively parsed from the WAPI's JSON output or raw object reference strings. While trying the examples on your own, it can be helpful to convert your own result objects to JSON for better readability. For example:
@@ -469,7 +469,7 @@ $dl = Invoke-IBFunction -ref fileop -name getgriddata -args @{type='BACKUP'}
 
 # download the file
 Invoke-IBWAPI -Uri $dl.url -ContentType 'application/force-download' `
-              -WebSession (Get-IBWAPIConfig).WebSession `
+              -Credential (Get-IBConfig).Credential `
               -OutFile .\backup.tar.gz
 
 # inform Infoblox that the download is complete
@@ -492,7 +492,7 @@ $dl = Invoke-IBFunction -ref fileop -name csv_export -args @{_object='record:hos
 
 # download the file
 Invoke-IBWAPI -Uri $dl.url -ContentType 'application/force-download' `
-              -WebSession (Get-IBWAPIConfig).WebSession `
+              -Credential (Get-IBConfig).Credential `
               -OutFile .\hosts.csv
 
 # inform Infoblox that the download is complete
