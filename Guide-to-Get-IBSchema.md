@@ -8,7 +8,7 @@ The goal of `Get-IBSchema` is to provide a `Get-Help` style view of the WAPI obj
 
 # The Basics
 
-`Get-IBSchema` uses the same common connection settings as other *-IBObject queries including values saved with `Set-IBWAPIConfig`. It's important to note that the WAPI will return a view of the schema that is filtered for the WAPI version you request. So if your WAPI version is 2.x and your requested version is 1.5, you'll get the schema that existed in WAPI 1.5. This is cool because you can do schema queries for WAPI versions that didn't originally support schema queries.
+`Get-IBSchema` uses the same common connection settings as other *-IBObject queries including values saved with `Set-IBConfig`. It's important to note that the WAPI will return a view of the schema that is filtered for the WAPI version you request. So if your WAPI version is 2.x and your requested version is 1.5, you'll get the schema that existed in WAPI 1.5. This is cool because you can do schema queries for WAPI versions that didn't originally support schema queries.
 
 Calling `Get-IBSchema` with no parameters or only a `-WAPIVersion` will return the base schema which includes the list of supported versions and the list of supported objects. For example:
 
