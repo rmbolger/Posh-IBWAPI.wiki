@@ -6,11 +6,11 @@ YES! As of January 2018, [PowerShell Core](https://github.com/PowerShell/PowerSh
 
 ## The underlying connection was closed: Cloud not establish trust relationship for the SSL/TLS secure channel.
 
-Your Infoblox is either still using a self-signed SSL certificate or the custom certificate it's using is no longer valid. You can ignore certificate validation using the `-SkipCertificateCheck` parameter on most functions or set it for the session using `Set-IBWAPIConfig`.
+Your Infoblox is either still using a self-signed SSL certificate or the custom certificate it's using is no longer valid. You can ignore certificate validation using the `-SkipCertificateCheck` parameter on most functions or set it for the session using `Set-IBConfig`.
 
 ## Invoke-RestMethod: SSL connect error
 
-Your Infoblox is either still using a self-signed SSL certificate or the custom certificate it's using is no longer valid. You can ignore certificate validation using the `-SkipCertificateCheck` parameter on most functions or set it for the session using `Set-IBWAPIConfig`.
+Your Infoblox is either still using a self-signed SSL certificate or the custom certificate it's using is no longer valid. You can ignore certificate validation using the `-SkipCertificateCheck` parameter on most functions or set it for the session using `Set-IBConfig`.
 
 ## ConvertTo-Json doesn't seem to be converting all nested objects
 
@@ -32,4 +32,4 @@ This module tries to work around those limitations on non-Windows platforms. But
 
 ## Key not valid for use in specified state
 
-This happens when you try to copy a `posh-ibwapi.json` config file to a different Windows computer or a different user's profile on the same computer. The underlying APIs used to encrypt the password in the file are tied to both the current computer and user and are not portable. The rest of the config values should still be valid. You will just need to set new `-Credential` value with `Set-IBWAPIConfig`.
+This happens when you try to copy a `posh-ibwapi.json` config file to a different Windows computer or a different user's profile on the same computer. The underlying APIs used to encrypt the password in the file are tied to both the current computer and user and are not portable. The rest of the config values should still be valid. You will just need to set new `-Credential` value with `Set-IBConfig`.
