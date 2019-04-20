@@ -10,12 +10,12 @@ Let's start with downloading data because it's usually easier and probably more 
 
 ```
 SYNTAX
-    Receive-IBFile [-FunctionName] <String> [-OutFile] <String> [[-FunctionArgs] <Hashtable>] [[-ObjectType] <String>]
+    Receive-IBFile [-FunctionName] <String> [-OutFile] <String> [[-FunctionArgs] <Hashtable>] [[-ObjectRef] <String>]
     [[-WAPIHost] <String>] [[-WAPIVersion] <String>] [[-Credential] <PSCredential>] [-SkipCertificateCheck]
     [<CommonParameters>]
 ```
 
-`FunctionName` and `OutFile` are the only two required parameters. But most WAPI functions will also have at least one input field you need to specify with `FunctionArgs`. `ObjectType` is set to `fileop` by default because that's where most of the upload/download functions live. But depending on your WAPI version, there are a few tied to other object types as well. So if you're using one of those, you'd need to specify that parameter.
+`FunctionName` and `OutFile` are the only two required parameters. But most WAPI functions will also have at least one input field you need to specify with `FunctionArgs`. `ObjectRef` is set to `fileop` by default because that's where most of the upload/download functions live. But depending on your WAPI version, there are a few tied to other object types as well. So if you're using one of those, you'd need to specify that parameter.
 
 We want to download a grid database backup using fileop's `getgriddata` function. To quickly review the docs for the function, run this to open a browser to the fileop object type:
 
@@ -47,12 +47,12 @@ Uploading data isn't that much different than downloading. Here's the function s
 
 ```
 SYNTAX
-    Send-IBFile [-FunctionName] <String> [-Path] <String> [-FunctionArgs <Hashtable>] [-ObjectType <String>]
+    Send-IBFile [-FunctionName] <String> [-Path] <String> [-FunctionArgs <Hashtable>] [-ObjectRef <String>]
     [-WAPIHost <String>] [-WAPIVersion <String>] [-Credential <PSCredential>] [-SkipCertificateCheck]
     [<CommonParameters>]
 ```
 
-`FunctionName` is still required. `Path` will be the path to the file you're uploading and is required. `FunctionArgs` will hold the input fields for the WAPI function with one exception. Most upload functions have a mandatory `token` field which is returned by the `uploadinit` function. You can ignore this requirement because `Send-IBFile` will handle it for you. `ObjectType` is still set to `fileop` by default. So you can ignore it unless your upload function is tied to another object type.
+`FunctionName` is still required. `Path` will be the path to the file you're uploading and is required. `FunctionArgs` will hold the input fields for the WAPI function with one exception. Most upload functions have a mandatory `token` field which is returned by the `uploadinit` function. You can ignore this requirement because `Send-IBFile` will handle it for you. `ObjectRef` is still set to `fileop` by default. So you can ignore it unless your upload function is tied to another object type.
 
 In this example, we're going to upload a new trusted CA certificate to the grid using fileop's `uploadcertificate` function. This is useful for environments running an internal PKI infrastructure, particularly when using Microsoft Management and connecting to servers via LDAPS (LDAP over SSL). Any valid CA certificate will suffice for this example as long as it hasn't already been imported into your grid. For my own test, I'm using the [Let's Encrypt](https://letsencrypt.org) CA's self-signed root, [ISRG Root X1](https://letsencrypt.org/certs/isrgrootx1.pem.txt).
 
