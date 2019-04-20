@@ -455,13 +455,13 @@ Get-IBObject -type grid | Invoke-IBFunction -name restartservices -args $restart
 
 ## Export a database
 
-In version 2.x:
+In Posh-IBWAPI 2.x or later:
 
 ```powershell
 Receive-IBFile -FunctionName getgriddata -OutFile .\backup.tar.gz -FunctionArgs @{type='BACKUP'}
 ```
 
-In version 1.x:
+In Posh-IBWAPI 1.x:
 
 ```powershell
 # request a download token and URL
@@ -478,13 +478,13 @@ Invoke-IBFunction -ref fileop -name downloadcomplete -args @{token=$dl.token}
 
 ## Export a CSV file
 
-In version 2.x:
+In Posh-IBWAPI 2.x or later:
 
 ```powershell
 Receive-IBFile -FunctionName csv_export -OutFile .\hosts.csv -FunctionArgs @{_object='record:host'}
 ```
 
-In version 1.x:
+In Posh-IBWAPI 1.x:
 
 ```powershell
 # request a download token and URL
