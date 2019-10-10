@@ -56,7 +56,7 @@ There are two different ways to modify the host you just queried. They involve s
 
 ```powershell
 # create a template to change the IP address
-$template = @{ipv4addrs=@(${ipv4addr='1.1.1.2'})}
+$template = @{ipv4addrs=@(@{ipv4addr='1.1.1.2'})}
 
 # save the change
 $testhost | Set-IBObject -template $template
