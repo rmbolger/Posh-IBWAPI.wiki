@@ -38,7 +38,7 @@ This is mostly for my own reference so I don't continually have to look it up el
 |2.9|8.3.0-1|
 |2.9.1|8.3.2-5
 |2.9.5|8.3.6|
-|2.9.7|8.3.8|
+|2.9.7|8.3.7-8|
 |2.10|8.4.0-1|
 |2.10.1|8.4.2-3|
 |2.10.3|8.4.4|
