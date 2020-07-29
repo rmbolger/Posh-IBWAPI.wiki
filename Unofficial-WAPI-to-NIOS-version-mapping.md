@@ -42,6 +42,6 @@ This is mostly for my own reference so I don't continually have to look it up el
 |2.10|8.4.0-1|
 |2.10.1|8.4.2-3|
 |2.10.3|8.4.4|
-|2.10.5|8.4.5-6|
+|2.10.5|8.4.5-7|
 |2.11|8.5|
 |2.11.1|8.5.1|
