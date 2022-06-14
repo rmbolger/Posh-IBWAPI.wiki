@@ -45,3 +45,6 @@ This is mostly for my own reference so I don't continually have to look it up el
 |2.10.5|8.4.5-7|
 |2.11|8.5|
 |2.11.1|8.5.1|
+|2.12|8.6.0|
+|2.12.1|8.6.1|
+|2.12.2|8.6.2|
