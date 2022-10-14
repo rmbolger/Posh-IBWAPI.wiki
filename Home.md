@@ -1,14 +1,5 @@
-Welcome to the Posh-IBWAPI wiki!
+# Current Content
 
-[[Frequently Asked Questions (FAQ)|Frequently Asked Questions (FAQ)]]
+All wiki content for Posh-IBWAPI 4.x and beyond has been moved to a new documentation site here:
 
-[[The definitive list of REST examples|The definitive list of REST examples]]
-
-[[Guide to IBFile Functions]]
-
-[[Guide to Get-IBSchema]]
-
-[[Unofficial WAPI to NIOS version mapping]]
-
-[[Development Notes]]
-
+https://docs.dvolve.net/Posh-IBWAPI/
